@@ -3,10 +3,14 @@
    ═══════════════════════════════════════════════════════════ */
 
 const TEAMS = {
-  'ANNEX-WOLF':   'Team Wolf',
-  'ANNEX-RAVEN':  'Team Raven',
-  'ANNEX-ROSE':   'Team Rose',
-  'ANNEX-COYOTE': 'Team Coyote'
+  'ANNEX-WOLF':    'Team Wolf',
+  'ANNEX-RAVEN':   'Team Raven',
+  'ANNEX-ROSE':    'Team Rose',
+  'ANNEX-COYOTE':  'Team Coyote',
+  'ANNEX-VIPER':   'Team Viper',
+  'ANNEX-FALCON':  'Team Falcon',
+  'ANNEX-SHADOW':  'Team Shadow',
+  'ANNEX-THORN':   'Team Thorn'
 };
 
 const STAGES = {
