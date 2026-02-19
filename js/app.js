@@ -22,9 +22,11 @@
     if (savedCode && savedStart && TEAMS[savedCode]) {
       if (savedFinish) {
         // Already finished — show victory
+        Progress.update(savedCode, TOTAL_STAGES, true);
         showVictory(savedCode, +savedStart, +savedFinish);
       } else {
         // Resume game in progress
+        Progress.update(savedCode, savedStage, false);
         showGame(savedCode, +savedStart, savedStage);
       }
     } else {
@@ -59,6 +61,10 @@
         }
       });
     });
+
+    // Team progress toggle
+    const tpToggle = $('#tp-toggle');
+    if (tpToggle) tpToggle.addEventListener('click', Progress.toggle);
   }
 
   // ── Screen Management ─────────────────────────────────
@@ -93,6 +99,7 @@
     localStorage.setItem('currentStage', '1');
     localStorage.removeItem('finishTime');
 
+    Progress.update(code, 1, false);
     showGame(code, startTime, 1);
   }
 
@@ -102,6 +109,7 @@
     $('#team-name-display').textContent = TEAMS[teamCode];
     Timer.start(startTime);
     Stages.restore(currentStage);
+    Progress.startPolling();
   }
 
   // ── Victory Handler ───────────────────────────────────
@@ -113,6 +121,8 @@
 
   function showVictory(teamCode, startTime, finishTime) {
     Timer.stop();
+    Progress.stopPolling();
+    Progress.update(teamCode, TOTAL_STAGES, true);
     showScreen('victory');
 
     const elapsed = finishTime - startTime;

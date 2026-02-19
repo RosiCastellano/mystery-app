@@ -69,6 +69,166 @@
   line-height: 1;
 }
 
+/* ── Team Progress Panel ── */
+.tp-panel {
+  position: relative;
+  z-index: 50;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(244, 236, 224, 0.08);
+}
+
+.tp-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--parchment-edge);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.tp-toggle-icon {
+  width: 14px;
+  height: 14px;
+  stroke: var(--gold-light);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.tp-toggle-label {
+  flex: 1;
+  text-align: left;
+}
+
+.tp-chevron {
+  width: 14px;
+  height: 14px;
+  stroke: var(--ink-faded);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s;
+}
+
+.tp-collapsed .tp-chevron {
+  transform: rotate(-90deg);
+}
+
+.tp-body {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 0 20px 10px;
+  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.2s ease;
+  opacity: 1;
+}
+
+.tp-collapsed .tp-body {
+  max-height: 0;
+  padding: 0 20px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.tp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(244, 236, 224, 0.05);
+}
+
+.tp-row:last-child {
+  border-bottom: none;
+}
+
+.tp-row--me {
+  background: rgba(184, 134, 11, 0.06);
+  margin: 0 -10px;
+  padding: 6px 10px;
+  border-radius: 3px;
+}
+
+.tp-row--inactive {
+  opacity: 0.35;
+}
+
+.tp-name {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.8rem;
+  color: var(--parchment-edge);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tp-you {
+  font-size: 0.6rem;
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.tp-dots {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(244, 236, 224, 0.1);
+  border: 1px solid rgba(244, 236, 224, 0.15);
+  transition: all 0.3s;
+}
+
+.tp-dot--done {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  box-shadow: 0 0 4px rgba(45, 90, 61, 0.4);
+}
+
+.tp-dot--current {
+  background: var(--blood);
+  border-color: var(--blood-light);
+  box-shadow: 0 0 4px rgba(122, 31, 31, 0.4);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.tp-status {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.45rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  width: 52px;
+  text-align: right;
+}
+
+.tp-status--done {
+  color: var(--emerald-light);
+}
+
+.tp-status--active {
+  color: var(--parchment-edge);
+}
+
+.tp-status--waiting {
+  color: var(--ink-faded);
+}
+
 /* ── Progress Track ── */
 .progress {
   display: flex;

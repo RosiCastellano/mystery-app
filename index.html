@@ -58,6 +58,18 @@
       </div>
     </div>
 
+    <!-- Team Progress Panel -->
+    <div id="team-progress-panel" class="tp-panel tp-collapsed">
+      <button id="tp-toggle" class="tp-toggle" type="button">
+        <svg class="tp-toggle-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="tp-toggle-label">All Teams</span>
+        <svg class="tp-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="tp-body">
+        <div id="team-progress-list"></div>
+      </div>
+    </div>
+
     <!-- Progress Track -->
     <div class="progress">
       <div class="p-node done" id="node-0"><span></span></div>
@@ -207,6 +219,7 @@
   <!-- Scripts -->
   <script src="js/config.js"></script>
   <script src="js/timer.js"></script>
+  <script src="js/progress.js"></script>
   <script src="js/stages.js"></script>
   <script src="js/confetti.js"></script>
   <script src="js/app.js"></script>

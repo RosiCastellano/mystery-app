@@ -114,6 +114,7 @@ const Stages = (function () {
         // Game won
         const finishTime = Date.now();
         localStorage.setItem('finishTime', finishTime.toString());
+        Progress.update(localStorage.getItem('teamCode'), TOTAL_STAGES, true);
         Timer.stop();
         onVictory(finishTime);
       } else {
@@ -121,6 +122,7 @@ const Stages = (function () {
         completeUI(n);
         const next = n + 1;
         localStorage.setItem('currentStage', next.toString());
+        Progress.update(localStorage.getItem('teamCode'), next, false);
 
         setTimeout(() => {
           unlock(next);
