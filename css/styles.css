@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════════════════════
+   styles.css — Base reset, variables, typography, utilities
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── CSS Variables ── */
+:root {
+  /* Parchment palette */
+  --parchment:       #f4ece0;
+  --parchment-dark:  #e8dcc8;
+  --parchment-edge:  #d6c5a8;
+
+  /* Ink palette */
+  --ink:       #1a1611;
+  --ink-light: #3d3428;
+  --ink-mid:   #5c4f3c;
+  --ink-faded: #8a7d6b;
+
+  /* Accent: blood red */
+  --blood:       #7a1f1f;
+  --blood-light: #9e3030;
+  --blood-deep:  #4a0f0f;
+
+  /* Accent: gold */
+  --gold-seal:  #b8860b;
+  --gold-light: #d4a843;
+  --gold-dark:  #7a5a0a;
+
+  /* Accent: emerald */
+  --emerald:       #2d5a3d;
+  --emerald-light: #3d7a52;
+
+  /* Shadows */
+  --shadow:       rgba(26, 22, 17, 0.12);
+  --shadow-heavy: rgba(26, 22, 17, 0.25);
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: rgba(122, 31, 31, 0.2);
+  color: var(--ink);
+}
+
+/* ── Body ── */
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: #1a1611;
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Screen Management ── */
+.screen {
+  display: none;
+  min-height: 100dvh;
+  position: relative;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Safe Areas (iOS) ── */
+@supports (padding: max(0px)) {
+  #screen-login,
+  #screen-victory {
+    padding-top: max(24px, env(safe-area-inset-top));
+  }
+  .timer-bar {
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--parchment-dark); }
+::-webkit-scrollbar-thumb { background: var(--parchment-edge); border-radius: 4px; }

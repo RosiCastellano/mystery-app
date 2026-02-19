@@ -1,0 +1,270 @@
+/* ═══════════════════════════════════════════════════════════
+   login.css — Login screen: parchment card, wax seal, form
+   ═══════════════════════════════════════════════════════════ */
+
+#screen-login {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(244, 236, 224, 0.03), transparent 70%),
+    linear-gradient(180deg, #1a1611 0%, #0f0d0a 100%);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Floating dust particles */
+#screen-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(244, 236, 224, 0.15), transparent),
+    radial-gradient(1px 1px at 70% 60%, rgba(244, 236, 224, 0.1), transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, rgba(244, 236, 224, 0.08), transparent),
+    radial-gradient(1px 1px at 80% 20%, rgba(244, 236, 224, 0.12), transparent),
+    radial-gradient(1px 1px at 55% 45%, rgba(244, 236, 224, 0.06), transparent);
+  background-size: 100% 100%;
+  animation: dust-float 20s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Parchment Card ── */
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  position: relative;
+  z-index: 2;
+  background: var(--parchment);
+  border: 1px solid var(--parchment-edge);
+  border-radius: 4px;
+  padding: 44px 32px 36px;
+  box-shadow:
+    0 2px 4px var(--shadow),
+    0 8px 24px var(--shadow-heavy),
+    0 24px 48px rgba(0, 0, 0, 0.35),
+    inset 0 0 60px rgba(214, 197, 168, 0.3);
+  animation: card-arrive 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* Paper texture overlay */
+.login-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Coffee stain */
+.login-card::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  bottom: -10px;
+  right: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 30%, rgba(139, 115, 78, 0.06) 50%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Wax Seal ── */
+.seal {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle at 40% 35%, #c0392b, var(--blood), var(--blood-deep));
+  box-shadow:
+    0 3px 8px rgba(74, 15, 15, 0.4),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.seal-letter {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* ── Title ── */
+.login-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.login-sub {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-faded);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ── Decorative Rule ── */
+.login-rule {
+  height: 1px;
+  margin: 0 0 20px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--parchment-edge) 20%,
+    var(--ink-faded) 50%,
+    var(--parchment-edge) 80%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+.login-rule::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--parchment);
+  padding: 0 10px;
+  color: var(--ink-faded);
+  font-size: 0.55rem;
+}
+
+/* ── Restricted Badge ── */
+.restricted {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.restricted-tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blood);
+  border: 1px solid rgba(122, 31, 31, 0.3);
+  padding: 5px 14px;
+  background: rgba(122, 31, 31, 0.04);
+}
+
+/* ── Form ── */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 400;
+  color: var(--ink-faded);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--parchment-edge);
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: 'Special Elite', monospace;
+  font-size: 1.05rem;
+  text-align: center;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.form-input::placeholder {
+  color: var(--ink-faded);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+.form-input:focus {
+  border-color: var(--gold-seal);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Error ── */
+.form-error {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(122, 31, 31, 0.06);
+  border: 1px solid rgba(122, 31, 31, 0.15);
+  border-radius: 3px;
+  color: var(--blood);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  text-align: center;
+  letter-spacing: 1px;
+  animation: shake 0.4s ease-out;
+}
+
+/* ── Login Button ── */
+.btn-login {
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--ink);
+  color: var(--parchment);
+  border: none;
+  border-radius: 4px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 2px 8px var(--shadow-heavy);
+}
+
+.btn-login:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+/* ── Footer ── */
+.login-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--ink-faded);
+  opacity: 0.5;
+}

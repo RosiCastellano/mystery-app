@@ -1,0 +1,428 @@
+/* ═══════════════════════════════════════════════════════════
+   game.css — Game dashboard: timer, progress, stage cards
+   ═══════════════════════════════════════════════════════════ */
+
+#screen-game {
+  background: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 30% 0%, rgba(214, 197, 168, 0.4), transparent 50%),
+    radial-gradient(ellipse at 70% 100%, rgba(214, 197, 168, 0.3), transparent 50%);
+}
+
+/* Paper texture */
+#screen-game::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.03;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ── Timer Bar ── */
+.timer-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--parchment);
+  padding: 12px 20px 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.timer-team {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--parchment-edge);
+}
+
+.timer-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.45rem;
+  color: var(--ink-faded);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.timer-clock {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--gold-light);
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+/* ── Progress Track ── */
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px 12px;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.p-node {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--parchment-edge);
+  background: var(--parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--ink-faded);
+  flex-shrink: 0;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.p-node.done {
+  border-color: var(--emerald);
+  background: var(--emerald);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(45, 90, 61, 0.3);
+}
+
+.p-node.done span { display: none; }
+.p-node.done::after {
+  content: '✓';
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.p-node.now {
+  border-color: var(--blood);
+  color: var(--blood);
+  box-shadow: 0 0 0 4px rgba(122, 31, 31, 0.1);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.p-line {
+  flex: 1;
+  max-width: 32px;
+  height: 2px;
+  background: var(--parchment-edge);
+  transition: all 0.5s;
+}
+
+.p-line.lit {
+  background: var(--emerald);
+  box-shadow: 0 0 4px rgba(45, 90, 61, 0.2);
+}
+
+/* ── Game Body ── */
+.game-body {
+  padding: 12px 18px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.case-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.case-sub {
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-faded);
+  margin-bottom: 16px;
+}
+
+/* ── Stage Cards ── */
+.s-card {
+  position: relative;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid var(--parchment-edge);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px var(--shadow), 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: all 0.5s;
+}
+
+/* Evidence tape stripe */
+.s-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--blood);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.s-card.active::before { opacity: 1; }
+
+.s-card.locked {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: saturate(0.4) brightness(0.95);
+}
+
+.s-card.active {
+  box-shadow: 0 2px 6px var(--shadow), 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.s-card.done {
+  opacity: 0.6;
+  border-color: var(--emerald);
+}
+
+.s-card.done::before {
+  background: var(--emerald);
+  opacity: 1;
+}
+
+.s-inner {
+  padding: 20px 18px;
+}
+
+/* ── Lock Overlay ── */
+.s-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(244, 236, 224, 0.7);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.s-lock svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--ink-faded);
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.s-lock span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--ink-faded);
+  letter-spacing: 1px;
+}
+
+/* ── Card Header ── */
+.s-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.s-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.5rem;
+  font-weight: 500;
+  color: var(--blood);
+  letter-spacing: 2px;
+  padding: 3px 8px;
+  border: 1px solid rgba(122, 31, 31, 0.2);
+  background: rgba(122, 31, 31, 0.03);
+  white-space: nowrap;
+}
+
+.s-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.s-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-mid);
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+
+/* ── Input Row ── */
+.s-row {
+  display: flex;
+  gap: 8px;
+}
+
+.s-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--parchment);
+  border: 1px solid var(--parchment-edge);
+  border-radius: 3px;
+  color: var(--ink);
+  font-family: 'Special Elite', monospace;
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.s-input::placeholder {
+  color: var(--ink-faded);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: none;
+  opacity: 0.5;
+}
+
+.s-input:focus {
+  border-color: var(--gold-seal);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.08);
+}
+
+.s-select {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 32px 12px 14px;
+  background: var(--parchment);
+  border: 1px solid var(--parchment-edge);
+  border-radius: 3px;
+  color: var(--ink);
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235c4f3c'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.s-select option {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* ── Submit Buttons ── */
+.s-btn {
+  padding: 12px 18px;
+  flex-shrink: 0;
+  background: var(--ink);
+  color: var(--parchment);
+  border: none;
+  border-radius: 3px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.s-btn:active {
+  transform: scale(0.96);
+}
+
+.s-btn-accuse {
+  background: var(--blood);
+}
+
+/* ── Feedback: Error ── */
+.s-error {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(122, 31, 31, 0.04);
+  border: 1px solid rgba(122, 31, 31, 0.12);
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--blood);
+  text-align: center;
+  animation: shake 0.4s ease-out;
+}
+
+/* ── Feedback: Success ── */
+.s-success {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: rgba(45, 90, 61, 0.04);
+  border: 1px solid rgba(45, 90, 61, 0.12);
+  border-left: 3px solid var(--emerald);
+  border-radius: 0 3px 3px 0;
+  animation: reveal 0.5s ease-out;
+}
+
+.s-success-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.s-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.s-check svg {
+  width: 12px;
+  height: 12px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.s-reveal-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.5rem;
+  font-weight: 500;
+  color: var(--emerald);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.s-reveal-text {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ink-mid);
+  font-style: italic;
+  font-weight: 300;
+}

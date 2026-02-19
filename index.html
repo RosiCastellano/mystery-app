@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bellrose Manor — Digital Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Special+Elite&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/victory.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 1 — LOGIN
+       ═══════════════════════════════════════ -->
+  <div id="screen-login" class="screen active">
+    <div class="login-card">
+      <div class="seal"><span class="seal-letter">B</span></div>
+      <h1 class="login-title">Bellrose Manor</h1>
+      <p class="login-sub">Digital Archive</p>
+      <div class="login-rule"></div>
+      <div class="restricted"><span class="restricted-tag">Access Restricted</span></div>
+      <div class="form-group">
+        <label class="form-label" for="team-code">Team Access Code</label>
+        <input 
+          type="text" 
+          id="team-code" 
+          class="form-input" 
+          placeholder="ANNEX-XXXXX" 
+          autocomplete="off" 
+          autocapitalize="characters" 
+          spellcheck="false"
+        >
+        <div id="login-error" class="form-error hidden">Access Denied — Invalid Code</div>
+      </div>
+      <button id="btn-login" class="btn-login">Enter the Archive</button>
+      <p class="login-footer">Trust no one.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 2 — GAME DASHBOARD
+       ═══════════════════════════════════════ -->
+  <div id="screen-game" class="screen">
+    <!-- Timer Bar -->
+    <div class="timer-bar">
+      <div class="timer-row">
+        <div class="timer-left">
+          <span class="timer-team" id="team-name-display"></span>
+          <span class="timer-sub">Elapsed</span>
+        </div>
+        <span class="timer-clock" id="timer-display">00:00</span>
+      </div>
+    </div>
+
+    <!-- Progress Track -->
+    <div class="progress">
+      <div class="p-node done" id="node-0"><span></span></div>
+      <div class="p-line lit" id="line-01"></div>
+      <div class="p-node" id="node-1"><span>1</span></div>
+      <div class="p-line" id="line-12"></div>
+      <div class="p-node" id="node-2"><span>2</span></div>
+      <div class="p-line" id="line-23"></div>
+      <div class="p-node" id="node-3"><span>3</span></div>
+      <div class="p-line" id="line-34"></div>
+      <div class="p-node" id="node-4"><span>4</span></div>
+    </div>
+
+    <!-- Stage Cards -->
+    <div class="game-body">
+      <h2 class="case-title">Case File: Inheritance</h2>
+      <p class="case-sub">Solve each stage to unlock the next.</p>
+
+      <!-- Stage 1: The Will -->
+      <div class="s-card active" id="stage-1" style="animation:card-enter .5s ease-out both">
+        <div class="s-inner">
+          <div class="s-head">
+            <span class="s-num">STAGE 1</span>
+            <span class="s-title">The Will</span>
+          </div>
+          <p class="s-desc">A sealed document holds the key to the inheritance dispute. What word unlocks the archive?</p>
+          <div class="s-row">
+            <input type="text" class="s-input" id="input-stage-1" placeholder="Enter evidence code…" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button class="s-btn" data-stage="1">Submit</button>
+          </div>
+          <div class="s-error hidden" id="error-stage-1">Incorrect — Try again</div>
+          <div class="s-success hidden" id="success-stage-1">
+            <div class="s-success-head">
+              <div class="s-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="s-reveal-label">Unlocked: Inheritance Dispute</span>
+            </div>
+            <p class="s-reveal-text">The original will was altered after Katherine Bellrose's death. Someone changed the beneficiary to redirect the entire estate. The inheritance was meant for the family trust — not a single heir.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 2: Security Log -->
+      <div class="s-card locked" id="stage-2">
+        <div class="s-lock">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Complete Stage 1</span>
+        </div>
+        <div class="s-inner">
+          <div class="s-head">
+            <span class="s-num">STAGE 2</span>
+            <span class="s-title">Security Log</span>
+          </div>
+          <p class="s-desc">The security system recorded suspicious movement the night of the incident. What code grants access?</p>
+          <div class="s-row">
+            <input type="text" class="s-input" id="input-stage-2" placeholder="Enter evidence code…" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button class="s-btn" data-stage="2">Submit</button>
+          </div>
+          <div class="s-error hidden" id="error-stage-2">Incorrect — Try again</div>
+          <div class="s-success hidden" id="success-stage-2">
+            <div class="s-success-head">
+              <div class="s-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="s-reveal-label">Unlocked: Suspicious Entry</span>
+            </div>
+            <p class="s-reveal-text">The access log shows one guest entered the kitchen twice before dinner — at 6:20 PM and again at 6:55 PM. More than enough time to tamper with the food.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 3: Hidden Message -->
+      <div class="s-card locked" id="stage-3">
+        <div class="s-lock">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Complete Stage 2</span>
+        </div>
+        <div class="s-inner">
+          <div class="s-head">
+            <span class="s-num">STAGE 3</span>
+            <span class="s-title">Hidden Message</span>
+          </div>
+          <p class="s-desc">A concealed note was pressed between the pages of a personal journal. What is the keyword?</p>
+          <div class="s-row">
+            <input type="text" class="s-input" id="input-stage-3" placeholder="Enter evidence code…" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button class="s-btn" data-stage="3">Submit</button>
+          </div>
+          <div class="s-error hidden" id="error-stage-3">Incorrect — Try again</div>
+          <div class="s-success hidden" id="success-stage-3">
+            <div class="s-success-head">
+              <div class="s-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="s-reveal-label">Unlocked: Incriminating Note</span>
+            </div>
+            <p class="s-reveal-text">"I know what you did. The will was changed, the medication was switched, and the money trail leads straight back to you. Meet me at midnight — or everyone will know the truth."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 4: Final Accusation -->
+      <div class="s-card locked" id="stage-4">
+        <div class="s-lock">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Complete Stage 3</span>
+        </div>
+        <div class="s-inner">
+          <div class="s-head">
+            <span class="s-num">FINAL</span>
+            <span class="s-title">The Accusation</span>
+          </div>
+          <p class="s-desc">The evidence has been gathered. The motive is clear. It's time to name the killer.</p>
+          <div class="s-row">
+            <select id="suspect-select" class="s-select">
+              <option value="" disabled selected>Select a suspect…</option>
+              <option value="gardener">The Gardener</option>
+              <option value="heir">The Heir</option>
+              <option value="partner">The Business Partner</option>
+              <option value="housekeeper">The Housekeeper</option>
+            </select>
+            <button class="s-btn s-btn-accuse" data-stage="4">Accuse</button>
+          </div>
+          <div class="s-error hidden" id="error-stage-4">Wrong suspect — Review the evidence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 3 — VICTORY
+       ═══════════════════════════════════════ -->
+  <div id="screen-victory" class="screen">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="v-wrap">
+      <div class="v-seal">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h1 class="v-title">Case Solved</h1>
+      <p class="v-subtitle">The killer has been identified.</p>
+      <div class="v-divider"></div>
+      <div class="v-time-box">
+        <p class="v-time-label">Completion Time</p>
+        <p class="v-time" id="victory-time">00:00</p>
+      </div>
+      <p class="v-team" id="victory-team-name"></p>
+      <div class="v-note">
+        <p>The altered will, the suspicious entries, the switched medication — all roads led to one person. Katherine trusted them for 35 years. Justice has been served at Bellrose Manor.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/stages.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
